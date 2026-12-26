@@ -52,7 +52,10 @@ export function OrdersDashboard() {
   const [search, setSearch] = React.useState(filters.search);
   React.useEffect(() => setSearch(filters.search), [filters.search]);
 
-  const appMode = filters.source === "app" || filters.source === "unsynced";
+  const appMode =
+  filters.source === "all" ||
+  filters.source === "app" ||
+  filters.source === "unsynced";
   const woo = useWooOrders(filters, pager.page, pager.pageSize, !appMode);
   // App / Not synced: app orders since the From date (default: last 12 months), paged in the browser
   const appFrom = React.useMemo(() => {

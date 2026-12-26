@@ -15,7 +15,9 @@ export type Subscribe<T> = (onData: (d: T) => void, onError: (e: Error) => void)
 export function useFirestoreQuery<T>(queryKey: QueryKey, subscribe: Subscribe<T> | null) {
   const qc = useQueryClient();
   const keyHash = hashKey(queryKey);
-  const enabled = subscribe !== null;
+  // After
+const hasPlaceholder = queryKey.some((k) => k === "__none__");
+const enabled = subscribe !== null && !hasPlaceholder;
   const subRef = React.useRef(subscribe);
   subRef.current = subscribe;
 

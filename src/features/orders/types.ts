@@ -203,10 +203,11 @@ export interface StaffOrderInput {
   waiveCod?: boolean;
 }
 
-export interface StaffOrderResult {
-  success: boolean;
-  wooOrderId: number;
+export type StaffOrderResult = {
+  success?: boolean;
+  orderId: string;
+  wooOrderId?: string | number; // keep optional temporarily for backwards compatibility
   razorpayOrderId?: string | null;
   finalPayable: number;
   warning?: string;
-}
+};

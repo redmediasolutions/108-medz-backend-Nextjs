@@ -236,12 +236,14 @@ async function createOrder(token: string, staffUid: string, input: StaffOrderInp
       ? `WooCommerce total is ₹${wooTotal}, app formula gives ₹${totals.finalPayable}. Check the order in WooCommerce.`
       : undefined;
 
-  return {
+    return {
     success: true,
+    orderId: String(wooId),
     wooOrderId: wooId,
     finalPayable: totals.finalPayable,
     ...(warning && { warning }),
   };
+
 }
 
 export async function POST(req: Request) {
